@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testing FrontEnd Developer</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <!-- 1. Thanh đầu trang và thanh điều hướng -->
+    <header class="main-header">
+      <div class="logo">
+        <p>P</p>
+        <p>Pages & Co.</p>
+      </div>
+      <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="books.html">Shop All</a>
+        <a href="#fiction">Fiction</a>
+        <a href="#mystery">Mystery</a>
+        <a href="#children">Children</a>
+        <a href="#poetry">Poetry</a>
+      </nav>
+
+      <input type="text" placeholder="Search titles, authors..." />
+
+      <div class="header-actions">
+        <button class="btn-sign">Sign In</button>
+        <button class="btn-bag">Bag</button>
+      </div>
+    </header>
+
+    <!-- 2. nội dung chính -->
+    <main class="container">
+      <section id="home" class="homepage">
+        <section class="hero-banner">
+          <div class="hero-banner__content">
+            <h3 class="hero-banner__subtitle">STAFF FAVOURITES</h3>
+            <h1 class="hero-banner__title">
+              The shelves we keep coming back to
+            </h1>
+            <p class="hero-banner__desc">
+              Our booksellers pick the titles they cant's stop pressing into
+              customers' hands
+            </p>
+            <button class="btn btn--primary">Browse bestsellers</button>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="section-subtitle">FIND YOUR SHELF</h3>
+          <h2 class="section-title" style="margin-bottom: 24px">
+            Browse by genre
+          </h2>
+
+          <div class="genre-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <div>
+              <h3 class="section-subtitle">EDITOR'S PICKS</h3>
+              <h2 class="section-title" style="margin-bottom: 24px">
+                Featured this month
+              </h2>
+            </div>
+            <a href="#" class="section-link">View all →</a>
+          </div>
+        </section>
+
+        <section class="hero-banner flex-between">
+          <div class="hero-banner__content">
+            <h3 class="hero-banner__subtitle">THE READING ROOM</h3>
+            <h1 class="hero-banner__title">
+              Free shipping on every order over $35
+            </h1>
+            <p ass="hero-banner__desc">
+              Plus 15% off your first month and a weekly recommendation picked
+              just for you
+            </p>
+          </div>
+          <button class="btn btn--primary">Join free</button>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <div>
+              <h3 class="section-subtitle">MOST LOVED</h3>
+              <h2 class="section-title" style="margin-bottom: 24px">
+                Bestsellers
+              </h2>
+            </div>
+            <a href="#" class="section-link">View all →</a>
+          </div>
+
+          <!-- ở đây map ra card  -->
+        </section>
+
+        <section>
+          <div class="section-header">
+            <div>
+              <h3 class="section-subtitle">HOT OFF THE PRESS</h3>
+              <h2 class="section-title" style="margin-bottom: 24px">
+                New arrivals
+              </h2>
+            </div>
+            <a href="#" class="section-link">View all →</a>
+          </div>
+
+          <!-- ở đây map ra card  -->
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+
+  <!-- 3. Thanh chân trang -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-footer">
+          <p>P</p>
+          <p>Pages & Co.</p>
+        </div>
+
+        <p class="footer-desc">
+          An independent bookshop for readers who like to take their time. Open
+          since 1998
+        </p>
+        <div class="socials">
+          <span>In</span>
+          <span>X</span>
+          <span>f</span>
+        </div>
+      </div>
+
+      <div>
+        <h3>SHOP</h3>
+        <p>New arrivals</p>
+        <p>Bestsellers</p>
+        <p>Fiction</p>
+        <p>Children</p>
+        <p>Gift cards</p>
+      </div>
+
+      <div>
+        <h3>ABOUT</h3>
+        <p>Our story</p>
+        <p>Events</p>
+        <p>Visit the shop</p>
+        <p>Journal</p>
+      </div>
+
+      <div>
+        <h3>HELP</h3>
+        <p>Shiping</p>
+        <p>Returns</p>
+        <p>FAQ</p>
+        <p>Contact</p>
+      </div>
+
+      <div>
+        <h3>THE READING ROOM</h3>
+        <p>One handpicked recommendation in your inbox each week.</p>
+        <div class="newsletter">
+          <input type="text" placeholder="Email address" />
+          <button>Join</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+</html>
