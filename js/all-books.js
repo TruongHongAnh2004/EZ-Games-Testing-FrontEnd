@@ -1,64 +1,74 @@
-// All books
 const booksGrid = document.getElementById("booksGrid");
+const genreButtons = document.querySelectorAll("[data-genre]");
+const sortSelect = document.getElementById("sortBooks");
+const books = window.booksData || [];
 
-booksGrid.innerHTML = books
-  .map(
-    (book) => `
-      <article class="book-card">
+const renderBookCard = (book) => `
+  <a class="book-card book-card-link" href="book-detail.html?id=${book.id}">
+    <div class="book-cover" style="background:${book.coverColor}">
+      ${
+        book.tag
+          ? `<span class="book-tag ${book.tag === "NEW" ? "new" : ""}">${book.tag}</span>`
+          : ""
+      }
+      <div>
+        <h3>${book.title}</h3>
+        <p>${book.author}</p>
+      </div>
+    </div>
 
-        <div
-          class="book-cover"
-          style="background:${book.coverColor}"
-        >
-
+    <div class="book-info">
+      <h4 class="book-title">${book.title}</h4>
+      <div class="book-author">${book.author}</div>
+      <div class="book-footer">
+        <div>
+          <span class="price">$${book.price.toFixed(2)}</span>
           ${
-            book.tag
-              ? `<span class="book-tag ${
-                  book.tag === "NEW" ? "new" : ""
-                }">${book.tag}</span>`
+            book.originalPrice
+              ? `<span class="original-price">$${book.originalPrice.toFixed(2)}</span>`
               : ""
           }
-
-          <div>
-            <h3>${book.title}</h3>
-            <p>${book.author}</p>
-          </div>
-
         </div>
+        <div class="rating">★ ${book.rating}</div>
+      </div>
+    </div>
+  </a>
+`;
 
-        <div class="book-info">
+window.renderBookCard = renderBookCard;
 
-          <h4 class="book-title">${book.title}</h4>
+const renderBooks = () => {
+  const activeGenre = document.querySelector("[data-genre].active")?.dataset.genre || "All";
+  const sortValue = sortSelect?.value || "featured";
+  let visibleBooks =
+    activeGenre === "All"
+      ? [...books]
+      : books.filter((book) => book.genre === activeGenre);
 
-          <div class="book-author">
-            ${book.author}
-          </div>
+  if (sortValue === "price-low") {
+    visibleBooks.sort((a, b) => a.price - b.price);
+  }
 
-          <div class="book-footer">
+  if (sortValue === "price-high") {
+    visibleBooks.sort((a, b) => b.price - a.price);
+  }
 
-            <div>
-              <span class="price">
-                $${book.price.toFixed(2)}
-              </span>
+  if (sortValue === "rating") {
+    visibleBooks.sort((a, b) => b.rating - a.rating);
+  }
 
-              ${
-                book.originalPrice
-                  ? `<span class="original-price">
-                      $${book.originalPrice.toFixed(2)}
-                    </span>`
-                  : ""
-              }
-            </div>
+  booksGrid.innerHTML = visibleBooks.map(renderBookCard).join("");
+};
 
-            <div class="rating">
-              ★ ${book.rating}
-            </div>
+if (booksGrid) {
+  genreButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      genreButtons.forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      renderBooks();
+    });
+  });
 
-          </div>
-
-        </div>
-
-      </article>
-    `,
-  )
-  .join("");
+  sortSelect?.addEventListener("change", renderBooks);
+  renderBooks();
+}

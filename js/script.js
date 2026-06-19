@@ -155,23 +155,3 @@ const books = [
   },
 ];
 
-const openBtn = document.getElementById('openModalBtn');
-        const closeBtn = document.getElementById('closeModalBtn');
-        const modal = document.getElementById('customModal');
-
-        // Khi nhấn nút Sign In -> Hiện modal
-        openBtn.addEventListener('click', () => {
-            modal.style.display = 'flex';
-        });
-
-        // Khi nhấn nút X -> Ẩn modal
-        closeBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
-
-        // (Tùy chọn) Click ra ngoài vùng modal-content (vùng overlay) cũng sẽ ẩn modal
-        window.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.style.display = 'none';
-            }
-        });

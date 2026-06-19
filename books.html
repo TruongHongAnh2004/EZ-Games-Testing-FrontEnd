@@ -1,37 +1,135 @@
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Testing FrontEnd Developer</title>
-  <link rel="stylesheet" href="./css/style.css" />
-</head>
-<body>
-  <main>
-    <!-- Phân đoạn All -->
-    <section id="all" class="all">
-      <header>
-        <p>Home / Books</p>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All books | Pages & Co.</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-container">
+        <a class="logo" href="index.html">
+          <p>P</p>
+          <p>Pages & Co.</p>
+        </a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="books.html">Shop All</a>
+          <a href="#fiction">Fiction</a>
+          <a href="#mystery">Mystery</a>
+          <a href="#children">Children</a>
+          <a href="#poetry">Poetry</a>
+        </nav>
 
-        <h1>All books</h1>
+        <input type="text" placeholder="Search titles, authors..." />
 
-        <p>14 titles in the collection</p>
-
-        <div class="book-genre">
-          <div>All</div>
-          <div>Fiction</div>
-          <div>Mystery</div>
-          <div>Sci-Fi</div>
-          <div>Non-fiction</div>
-          <div>Poetry</div>
-          <div>Children</div>
-          <div>Biography</div>
+        <div class="header-actions">
+          <button class="btn-sign">Sign In</button>
+          <a class="btn-bag" href="bag.html">Bag <span>0</span></a>
         </div>
-      </header>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <strong>Books</strong>
+      </div>
+
+      <section class="books-heading">
+        <div>
+          <h1 class="page-title">All books</h1>
+          <p>14 titles in the collection</p>
+        </div>
+      </section>
+
+      <section class="books-toolbar">
+        <div class="filter-pills">
+          <button class="active" data-genre="All">All</button>
+          <button data-genre="Fiction">Fiction</button>
+          <button data-genre="Mystery">Mystery</button>
+          <button data-genre="Sci-Fi">Sci-Fi</button>
+          <button data-genre="Non-fiction">Non-fiction</button>
+          <button data-genre="Poetry">Poetry</button>
+          <button data-genre="Children">Children</button>
+          <button data-genre="Biography">Biography</button>
+        </div>
+
+        <label class="sort-control">
+          <span>Sort by</span>
+          <select id="sortBooks">
+            <option value="featured">Featured</option>
+            <option value="rating">Rating</option>
+            <option value="price-low">Price: Low to high</option>
+            <option value="price-high">Price: High to low</option>
+          </select>
+        </label>
+      </section>
 
       <section class="books-section">
         <div id="booksGrid" class="books-grid"></div>
       </section>
-    </section>
+    </main>
 
-    <script src="js/all.books.js"></script>
-  </main>
-</body>
+    <script src="./js/books-data.js"></script>
+    <script src="./js/all-books.js"></script>
+    <script src="./js/signin-modal.js"></script>
+
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="logo-footer">
+            <p>P</p>
+            <p>Pages & Co.</p>
+          </div>
+
+          <p class="footer-desc">
+            An independent bookshop for readers who like to take their time. Open
+            since 1998
+          </p>
+          <div class="socials">
+            <span>In</span>
+            <span>X</span>
+            <span>f</span>
+          </div>
+        </div>
+
+        <div>
+          <h3>SHOP</h3>
+          <p>New arrivals</p>
+          <p>Bestsellers</p>
+          <p>Fiction</p>
+          <p>Children</p>
+          <p>Gift cards</p>
+        </div>
+
+        <div>
+          <h3>ABOUT</h3>
+          <p>Our story</p>
+          <p>Events</p>
+          <p>Visit the shop</p>
+          <p>Journal</p>
+        </div>
+
+        <div>
+          <h3>HELP</h3>
+          <p>Shipping</p>
+          <p>Returns</p>
+          <p>FAQ</p>
+          <p>Contact</p>
+        </div>
+
+        <div>
+          <h3>THE READING ROOM</h3>
+          <p>One handpicked recommendation in your inbox each week.</p>
+          <div class="newsletter">
+            <input type="text" placeholder="Email address" />
+            <button>Join</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

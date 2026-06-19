@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book detail | Pages & Co.</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-container">
+        <a class="logo" href="index.html">
+          <p>P</p>
+          <p>Pages & Co.</p>
+        </a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="books.html">Shop All</a>
+          <a href="#">Fiction</a>
+          <a href="#">Mystery</a>
+          <a href="#">Children</a>
+          <a href="#">Poetry</a>
+        </nav>
+
+        <input type="text" placeholder="Search titles, authors..." />
+
+        <div class="header-actions">
+          <button class="btn-sign">Sign In</button>
+          <a class="btn-bag" href="bag.html">Bag <span>0</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell detail-page">
+      <div id="bookDetail"></div>
+
+      <section class="related-section">
+        <h2>You may also like</h2>
+        <div id="relatedBooksGrid" class="books-grid related-grid"></div>
+      </section>
+    </main>
+
+    <script src="./js/books-data.js"></script>
+    <script src="./js/book-detail.js"></script>
+    <script src="./js/signin-modal.js"></script>
+
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="logo-footer">
+            <p>P</p>
+            <p>Pages & Co.</p>
+          </div>
+          <p class="footer-desc">
+            An independent bookshop for readers who like to take their time. Open since 1998.
+          </p>
+          <div class="socials">
+            <span>In</span>
+            <span>X</span>
+            <span>f</span>
+          </div>
+        </div>
+        <div>
+          <h3>SHOP</h3>
+          <p>New arrivals</p>
+          <p>Bestsellers</p>
+          <p>Fiction</p>
+          <p>Children</p>
+        </div>
+        <div>
+          <h3>ABOUT</h3>
+          <p>Our story</p>
+          <p>Events</p>
+          <p>Visit the shop</p>
+          <p>Journal</p>
+        </div>
+        <div>
+          <h3>HELP</h3>
+          <p>Shipping</p>
+          <p>Returns</p>
+          <p>FAQ</p>
+          <p>Contact</p>
+        </div>
+        <div>
+          <h3>THE READING ROOM</h3>
+          <p>One handpicked recommendation in your inbox each week.</p>
+          <div class="newsletter">
+            <input type="text" placeholder="Email address" />
+            <button>Join</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
